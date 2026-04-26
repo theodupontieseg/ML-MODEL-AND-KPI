@@ -2,22 +2,18 @@
 
 ## Project Description
 
-This project focuses on training and evaluating multiple Machine Learning models for text classification using a human annotated dataset. The objective is to compare traditional ML models, transformer-based models, and zero-shot Large Language Models.
+This project evaluates multiple machine learning models for emotion classification using a human annotated dataset. The objective is to compare traditional machine learning models, transformer-based models, and zero-shot large language models.
 
-The models are evaluated using standard classification metrics and agreement metrics with human annotations.
-
-
+---
 
 ## Dataset
 
-The dataset used in this project is:
+The dataset used is the **TweetEval Emotion Dataset**.
 
-**TweetEval Emotion Dataset**
-
-Source:
+Source:  
 https://huggingface.co/datasets/cardiffnlp/tweet_eval
 
-The dataset contains tweets annotated by humans with the following emotion labels:
+The dataset contains tweets annotated by humans with four emotion labels:
 
 - anger
 - joy
@@ -26,66 +22,73 @@ The dataset contains tweets annotated by humans with the following emotion label
 
 Due to computational limitations, a subset of the dataset was used.
 
-
+---
 
 ## Models Implemented
 
-Three machine learning models were trained:
+Three supervised models were trained:
 
-1. Support Vector Machine (SVM)
-2. Logistic Regression
-3. DistilBERT (Transformer-based model)
+- Support Vector Machine (SVM)
+- Logistic Regression
+- DistilBERT
 
-Additionally, two zero-shot LLM models were evaluated:
+Two zero-shot LLM models were also evaluated:
 
-- facebook/bart-large-mnli
-- deberta-v3-base-zeroshot
+- BART Large MNLI
+- DeBERTa Zero-shot
 
-
+---
 
 ## Evaluation Metrics
 
-The following metrics were used to evaluate model performance:
+The models were evaluated using:
 
 - Accuracy
 - Precision
 - Recall
 - F1 Score
 - Confusion Matrix
-- Cohen’s Kappa (agreement with human annotations)
+- Cohen Kappa (agreement with human annotations)
 
-
+---
 
 ## Results
 
-Example comparison:
+| Model | Accuracy | Precision | Recall | F1 Score | Cohen Kappa |
+|------|------|------|------|------|------|
+| SVM | 0.638 | 0.633 | 0.638 | 0.628 | 0.472 |
+| Logistic Regression | 0.609 | 0.656 | 0.609 | 0.573 | 0.406 |
+| DistilBERT | 0.790 | 0.793 | 0.790 | 0.791 | 0.702 |
+| Zero-shot BART-MNLI | 0.770 | 0.795 | 0.770 | 0.775 | 0.669 |
+| Zero-shot DeBERTa | 0.790 | 0.798 | 0.790 | 0.788 | 0.693 |
 
-| Model | Accuracy | F1 Score | Cohen Kappa |
-|------|------|------|------|
-| SVM | | | |
-| Logistic Regression | | | |
-| DistilBERT | | | |
-| Zero-shot BART | | | |
-| Zero-shot DeBERTa | | | |
+DistilBERT achieved the best performance among the trained models.  
+Zero-shot models also performed competitively despite not being trained on the dataset.
 
-DistilBERT achieved the best performance among the trained models, while zero-shot models provided competitive results without training.
-
-
+---
 
 ## Project Structure
-ML-Emotion-Classification
-│
-├── notebook.ipynb
-├── models/
-├── results/
-├── presentation.pptx
-├── requirements.txt
-└── README.md
 
+ML_MODEL_AND_KPI  
+│  
+├── ML_MODEL_AND_KPI.ipynb  
+└── README.md  
 
+---
+
+## How to Run
+
+Open the notebook:
+
+ML_MODEL_AND_KPI.ipynb
+
+Run the cells sequentially to reproduce the experiments.
+
+---
 
 ## Conclusion
 
-This project demonstrates the comparison between classical machine learning models, transformer-based models, and zero-shot LLMs for emotion classification.
+The results show that transformer-based models outperform classical machine learning models for emotion classification tasks.
 
-Transformer models generally outperform classical models due to their ability to capture contextual information.
+DistilBERT achieved the best performance due to its ability to capture contextual semantic information. Zero-shot models provide a strong alternative without requiring training.
+
